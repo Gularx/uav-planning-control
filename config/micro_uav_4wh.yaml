@@ -1,0 +1,44 @@
+# RMUC 2027 4Wh 微型自主无人机参考配置
+# (对标 ~220g 全封闭桨保 + 2S 540mAh 4Wh 锂电池 + 轻量飞控/算力板)
+
+uav_physical:
+  mass_kg: 0.22
+  arm_length_m: 0.075
+  inertia_diag_kgm2: [3.2e-4, 3.2e-4, 5.5e-4]
+  drag_coeff_xy: 0.12
+  drag_coeff_z: 0.18
+  max_thrust_n: 6.5
+  min_thrust_n: 0.35
+  max_tilt_deg: 45.0
+  max_body_rate_rad_s: 8.0
+
+battery_4wh:
+  capacity_wh: 4.0          # RMUC 2027 单机最大供电总容量上限 (标称电压计)
+  nominal_voltage_v: 7.4    # 2S LiPo 标称电压
+  full_voltage_v: 8.4
+  empty_voltage_v: 6.8
+  avionics_power_w: 3.5     # 飞控 + 轻量视觉板 + 航行外观灯
+  hover_elec_power_w: 24.0
+  low_battery_rtl_wh: 1.2   # 触发自动返航机库换电/充电阈值
+
+se3_controller:
+  kp: [5.5, 5.5, 7.5]
+  kv: [3.8, 3.8, 4.8]
+  kr_att: [6.5, 6.5, 3.5]
+  hover_throttle: 0.35
+
+planning:
+  voxel_resolution_m: 0.25
+  obstacle_inflation_m: 0.45
+  cruise_max_vel_m_s: 4.2
+  cruise_max_acc_m_s2: 5.5
+  terminal_png_gain: 3.8
+  terminal_closing_speed_m_s: 7.2
+  hit_radius_m: 0.28
+
+swarm_hangar:
+  max_drones: 4
+  min_inter_drone_dist_m: 0.80
+  base_altitude_m: 1.6
+  altitude_layer_step_m: 0.65
+  stagger_step_s: 0.8
